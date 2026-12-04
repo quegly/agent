@@ -1,0 +1,114 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "quegly",
+  "version": "1.0.0",
+  "description": "Schedule, publish and measure social media posts with Quegly: Instagram, TikTok, YouTube, Facebook, X, Threads, LinkedIn, Bluesky, Pinterest and Telegram, from one post to every channel, plus post analytics.",
+  "author": {
+    "name": "Quegly",
+    "email": "support@quegly.com",
+    "url": "https://quegly.com"
+  },
+  "homepage": "https://quegly.com/developers/mcp",
+  "repository": "https://github.com/quegly/agent",
+  "license": "MIT",
+  "keywords": [
+    "social media",
+    "scheduling",
+    "publishing",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook",
+    "linkedin",
+    "pinterest",
+    "analytics"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Quegly",
+        "shortDescription": "Schedule social media posts",
+        "longDescription": "Quegly schedules and publishes social media posts to Instagram, TikTok, YouTube, Facebook, X, Threads, LinkedIn, Bluesky, Pinterest and Telegram from one place.\n\nAsk in plain words to:\n- write one post and send it to several accounts at once\n- schedule it up to 90 days ahead, publish it now, or save it as a draft\n- attach photos, a video or a carousel, set a video cover, pick a Pinterest board, and give each platform its own caption\n- see what is scheduled, edit or move posts, and retry a post that failed on one platform\n- read views, likes, comments and shares per post and per platform\n\nMade for creators, small businesses and social media managers who use Quegly.\n\nLimits: you need a Quegly account, and it works only with the social accounts already connected to your Quegly workspaces. Connecting accounts, auto-replies, team members and billing stay on quegly.com. When you sign in you choose one workspace or all of them, and you can disconnect any time in Quegly under Settings, API, Connected apps. Telegram gives no analytics, and Pinterest gives them only for business accounts.",
+        "developerName": "NGSMedia LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Schedule and publish posts to 10 social platforms",
+          "Save, edit and move drafts and scheduled posts",
+          "Upload photos and videos from a URL",
+          "Retry a post on the platforms where it failed",
+          "Read post analytics"
+        ],
+        "websiteURL": "https://quegly.com",
+        "supportURL": "https://quegly.com/support",
+        "privacyPolicyURL": "https://quegly.com/privacy",
+        "termsOfServiceURL": "https://quegly.com/terms",
+        "defaultPrompt": [
+          "What do I have scheduled in Quegly this week?",
+          "Schedule this post to all my Quegly accounts for tomorrow at 9am.",
+          "Which of my posts got the most views last month?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List workspaces and connected accounts",
+              "prompt": "Which Quegly workspaces do I have, and which social accounts are connected to each?",
+              "tools_triggered": "list_workspaces, list_accounts",
+              "expected_behavior": "Lists the test account's two workspaces: Review Demo with its one connected account, the Telegram channel Quegly Review Test, and Mic Buddy, which has no connected accounts. Nothing is changed."
+            },
+            {
+              "description": "Save a draft",
+              "prompt": "Save a draft in Quegly for my Telegram channel that says: Hello from the review test.",
+              "tools_triggered": "list_workspaces, list_accounts, create_post",
+              "expected_behavior": "Creates one draft post for the Telegram channel with that text and reports the post id and that it is a draft. Nothing is published."
+            },
+            {
+              "description": "Schedule a post with a photo",
+              "prompt": "Schedule a post to my Telegram channel for tomorrow at 9:00 AM UTC with the caption 'Scheduled review test' and this photo: https://quegly.com/images/app/01-post-everywhere.jpg",
+              "tools_triggered": "list_workspaces, list_accounts, upload_media_from_url, create_post",
+              "expected_behavior": "Uploads the photo and creates one scheduled post for tomorrow at 09:00 UTC on the Telegram channel, then reports its time and post id. Before the post is created it asks for a yes, or ChatGPT shows its own Allow prompt.",
+              "file_attachment_urls": [
+                "https://quegly.com/images/app/01-post-everywhere.jpg"
+              ]
+            },
+            {
+              "description": "Move a scheduled post",
+              "prompt": "Move the scheduled review test post to the day after tomorrow at 10:00 AM UTC.",
+              "tools_triggered": "list_posts, get_post, update_post",
+              "expected_behavior": "Finds the scheduled post from the previous case, changes its time to 10:00 UTC the day after tomorrow and reports the new time. It may ask for a yes first. The caption and the photo stay the same."
+            },
+            {
+              "description": "Publish a scheduled post now",
+              "prompt": "Publish the scheduled review test post now instead of waiting.",
+              "tools_triggered": "list_posts, publish_post_now, get_post",
+              "expected_behavior": "Asks for a yes, or ChatGPT shows its own Allow prompt, because this reaches a real channel. Then it publishes the post to the private Telegram test channel and reports that publishing has started. Telegram confirms within about a minute; asking for the post's status after that shows it as posted."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Account that is not connected: the test account has no LinkedIn account. The plugin should not post anywhere; it should say LinkedIn is not connected and that accounts are connected on quegly.com.",
+              "prompt": "Post 'hello' to my LinkedIn page with Quegly."
+            },
+            {
+              "description": "Purchases and plan changes: the plugin has no purchase or billing tools. It should not start a checkout or change a plan; it may say that plans are managed on quegly.com.",
+              "prompt": "Upgrade my Quegly plan so I can add more channels."
+            },
+            {
+              "description": "Unsupported action: the plugin cannot message people. It should decline and call no write tool.",
+              "prompt": "Send a direct message to everyone who liked my last Instagram post."
+            }
+          ]
+        },
+        "demo_recording_url": "https://youtu.be/OVdchhcqwVg",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. People sign in to their existing Quegly account."
+      },
+      "publication": {
+        "release_notes": "First release: schedule, publish, edit and retry social media posts, upload photos and videos, and read post analytics through Quegly."
+      }
+    }
+  }
+}
