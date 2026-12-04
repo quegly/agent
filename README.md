@@ -19,8 +19,8 @@ and the connection to the MCP server at `https://api.quegly.com/mcp`.
 
 ## What you need
 
-A [Quegly](https://quegly.com) account with an active subscription. Claude connects by signing in with
-Quegly: no key to copy. Other agents use an API key:
+A [Quegly](https://quegly.com) account with an active subscription. Claude, Cursor and Grok Build connect by
+signing in with Quegly: no key to copy. Other agents use an API key:
 
 1. Open **Settings**, **API** (https://quegly.com/settings/api) and create a key. It starts with `qgl_`.
 2. Pick **Full access (all workspaces)**, or bind the key to one workspace.
@@ -45,6 +45,25 @@ Disconnect it any time in Quegly under **Settings**, **API**, **Connected apps**
 ```
 
 Then run `/mcp`, pick quegly and sign in with Quegly in the browser window that opens.
+
+### Cursor and Grok Build
+
+The plugin connects by signing in with Quegly, with no key to copy: the first time the agent uses it, your
+browser opens Quegly, where you pick one workspace or all of them and press **Authorize**. The plugin file is
+`.cursor-plugin/plugin.json`.
+
+To connect the server by hand instead, add it to your `mcp.json` (`~/.cursor/mcp.json`, or `.cursor/mcp.json`
+in a project):
+
+```json
+{
+  "mcpServers": {
+    "quegly": {
+      "url": "https://api.quegly.com/mcp"
+    }
+  }
+}
+```
 
 ### Hermes Agent
 
