@@ -65,6 +65,16 @@ in a project):
 }
 ```
 
+### Gemini CLI
+
+```
+gemini extensions install https://github.com/quegly/agent
+```
+
+The extension adds the Quegly MCP server and the Quegly skill. It connects by signing in with Quegly, with no
+key to copy: the first time the agent uses it, your browser opens Quegly, where you pick one workspace or all of them and press **Authorize**. If it does not open by
+itself, run `/mcp auth quegly`. The extension file is `gemini-extension.json`.
+
 ### Hermes Agent
 
 ```
