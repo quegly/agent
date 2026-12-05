@@ -92,6 +92,26 @@ Set your key in the plugin's settings in Hermes, or as `QUEGLY_API_KEY` in your 
 Hermes asks you before every tool call that changes something, because the package marks the server as
 untrusted.
 
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=quegly&config=%7B%22url%22%3A%22https%3A%2F%2Fapi.quegly.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Click **Add to Kiro**, or add the server to `.kiro/settings/mcp.json` in your project (or
+`~/.kiro/settings/mcp.json` for every project):
+
+```json
+{
+  "mcpServers": {
+    "quegly": {
+      "url": "https://api.quegly.com/mcp"
+    }
+  }
+}
+```
+
+In the Kiro IDE and Kiro CLI it connects by signing in with Quegly, with no key to copy: the first time
+Kiro connects, your browser opens Quegly, where you pick one workspace or all of them and press **Authorize**.
+
 ### Just the skill (any agent)
 
 ```
@@ -132,7 +152,8 @@ Cursor, VS Code, Claude Desktop and other clients: see https://quegly.com/develo
 
 - MCP docs: https://quegly.com/developers/mcp
 - Everything in one file for agents: https://quegly.com/llms-full.txt
-- Support: https://quegly.com/support
+- Privacy policy: https://quegly.com/privacy
+- Support: support@quegly.com or https://quegly.com/support
 
 ## License
 
